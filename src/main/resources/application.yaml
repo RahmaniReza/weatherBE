@@ -1,0 +1,28 @@
+ktor:
+  deployment:
+    port: ${PORT:8080}
+  application:
+    modules:
+      - com.reza.plugins.LoggingKt.configureLogging
+      - com.reza.plugins.StatusPagesKt.configureStatusPages
+      - com.reza.plugins.SerializationKt.configureSerialization
+      - com.reza.plugins.DependencyInjectionKt.configureDependencyInjection
+      - com.reza.plugins.DatabaseKt.configureDatabase
+      - com.reza.plugins.SecurityKt.configureSecurity
+      - com.reza.plugins.RoutingKt.configureRouting
+
+jwt:
+  secret: "${JWT_SECRET:weather-app-local-dev-secret-key-change-me}"
+  issuer: "${JWT_ISSUER:com.reza.weather}"
+  audience: "${JWT_AUDIENCE:weather-users}"
+  realm: "${JWT_REALM:WeatherBackend}"
+
+database:
+  driver: "${DB_DRIVER:org.postgresql.Driver}"
+  url: "${DATABASE_URL:jdbc:postgresql://localhost:5432/weather_db}"
+  user: "${DB_USER:postgres}"
+  password: "${DB_PASSWORD:postgres}"
+
+weatherapi:
+  key: "${WEATHER_API_KEY:bb4c15fdebba4e68a9760545252005}"
+  baseUrl: "${WEATHER_API_BASE_URL:https://api.weatherapi.com/v1}"
